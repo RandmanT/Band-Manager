@@ -1,3 +1,5 @@
+function openSheet(type, id, form){ if(!UI.sheet || UI.sheet.id !== id){ UI.forceBook = null; UI.wEdit = null; UI.builder = false; UI.pick = []; UI.closing = null; UI.payOpen = null; } UI.sheet = {type, id}; UI.form = form || {}; UI.msg = ""; UI.editing = null; UI.qEdit = false; render(false); const s = document.querySelector(".sheet"); if(s) s.scrollTop = 0; }
+function closeSheet(){ UI.sheet = null; UI.form = {}; UI.msg = ""; UI.editing = null; UI.qEdit = false; }
 const gigToForm = g => ({title:g.title, name:g.req.name, org:g.req.org, role:g.req.role, phone:g.req.phone, email:g.req.email, pref:g.req.pref, type:g.type, sponsor:g.sponsor, venue:g.venue, address:g.address, onsiteName:g.onsiteName, onsitePhone:g.onsitePhone, loadIn:g.loadIn, doors:g.doors, start:g.start, end:g.end, loadOut:g.loadOut, special:g.special, sound:g.sound, quotedFee:g.quotedFee, fee:g.fee, deposit:g.deposit, source:g.source, followUp:g.followUp, date:g.date});
 function formToGig(g, f){
   const fuChanged = f.followUp !== g.followUp;
@@ -142,7 +144,7 @@ document.addEventListener("click", async e => {
     case "saveReq": {
       const f = UI.form;
       if(!f.date || !(f.title || "").trim() || !(f.name || "").trim()){ UI.msg = "Pick a date and add at least the event name and booking contact name."; render(true); return; }
-      const ng = {id:"g" + Date.now(), stage:"Request", public:["Wedding","Private party","Corporate"].includes(f.type) ? "private" : "show", sent:"", urgent:false, engineer:null, description:"", cal:"none", resp:{}, needed:Object.fromEntries(M().map(m => [m.id,true])), subs:{}, setlist:null, close:null, quote:[{d:"Yacht-A-Rock, 3 x 45-minute sets",a:Number(f.quotedFee) || 0},{d:"Travel",a:0}], activity:[], audit:[], req:{}};
+      const ng = {id:"g" + Date.now(), stage:"Request", public:"hide", sent:"", urgent:false, engineer:null, description:"", cal:"none", resp:{}, needed:Object.fromEntries(M().map(m => [m.id,true])), subs:{}, setlist:null, close:null, quote:[{d:"Yacht-A-Rock, 3 x 45-minute sets",a:Number(f.quotedFee) || 0},{d:"Travel",a:0}], activity:[], audit:[], req:{}};
       formToGig(ng, f); ng.followUpBy = f.followUp ? UI.me : "";
       if(f.booked){
         const ins = M().filter(m => f.lineup[m.id] !== false);
