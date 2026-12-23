@@ -106,8 +106,8 @@ function collapse(html, gid){
   return html.replace(/<section class="block"><h3>([\s\S]*?)<\/h3>([\s\S]*?)<\/section>/g, (m, head, body) => {
     const btns = (head.match(/<button[\s\S]*?<\/button>/g) || []).join("");
     const hint = (head.match(/<span class="hint">([\s\S]*?)<\/span>/) || [])[1] || "";
-    const tags = (head.match(/<span class="(?:custom|hint donehint)">[\s\S]*?<\/span>/g) || []).join("");
-    const title = head.replace(/<button[\s\S]*?<\/button>/g, "").replace(/<span class="(?:hint|custom|hint donehint)">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, "").trim();
+    const tags = (head.match(/<span class="(?:custom(?: web-[a-z]+)?|hint donehint)">[\s\S]*?<\/span>/g) || []).join("");
+    const title = head.replace(/<button[\s\S]*?<\/button>/g, "").replace(/<span class="(?:hint|custom(?: web-[a-z]+)?|hint donehint)">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, "").trim();
     const k = gid + ":" + title, open = hint === "editing" || isOpen(k, OPEN_DEF.includes(title));
     return `<details class="blk" data-k="${esc(k)}" ${open ? "open" : ""}><summary><span class="sumt">${title}${tags ? " " + tags : ""}</span>${hint ? `<span class="sumr">${hint}</span>` : ""}</summary>${btns ? `<div class="blk-act">${btns}</div>` : ""}${body}</details>`;
   });
